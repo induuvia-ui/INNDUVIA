@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en-PH">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>INNDUVIA — Hotel Management System & PMS for the Philippines</title>
+<meta name="description" content="INNDUVIA is the all-in-one hotel management system (PMS) for Philippine hotels, resorts, and serviced apartments. Reservations, front desk, housekeeping, billing, channel manager and direct bookings in one calm place. Free core system — no credit card." />
+<meta name="keywords" content="hotel management system Philippines, PMS Philippines, property management system, hotel software Philippines, channel manager Philippines, booking software, resort management system, guesthouse software, Agoda Booking.com Airbnb sync, GCash hotel payments" />
+<meta name="author" content="INNDUVIA by Indu Divine" />
+<link rel="canonical" href="https://innduvia.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="INNDUVIA — Hotel Management System for the Philippines" />
+<meta property="og:description" content="Run your entire property from one beautiful screen. The all-in-one PMS, channel manager and direct-booking platform built for Philippine hospitality." />
+<meta property="og:image" content="assets/innduvia-logo.png" />
+<meta property="og:locale" content="en_PH" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/innduvia-logo.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/latin-400.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/latin-500.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/latin-600.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/latin-700.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/latin-800.css" />
+<style>
+  :root{
+    --ink:#0A0E27; --navy:#0B1230; --navy-2:#0E1640;
+    --blue:#3457F5; --indigo:#5B3FE0; --violet:#7C3AED; --purple:#A21CF0;
+    --grad:linear-gradient(100deg,#3457F5 0%,#6D28D9 52%,#A21CF0 100%);
+    --grad-soft:linear-gradient(100deg,rgba(52,87,245,.12),rgba(162,28,240,.12));
+    --text:#171B38; --muted:#5A6085; --muted-2:#8A8FB0;
+    --bg:#ffffff; --bg-soft:#F6F7FC; --bg-lilac:#F3F1FD;
+    --line:#E8E9F4; --line-2:#EEF0F8;
+    --white:#ffffff;
+    --radius:18px; --radius-lg:26px;
+    --shadow-sm:0 2px 10px rgba(16,22,60,.05);
+    --shadow:0 20px 50px -24px rgba(32,22,92,.28);
+    --shadow-lg:0 40px 90px -40px rgba(42,24,120,.45);
+    --maxw:1160px;
+    font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+  .eyebrow.on-dark{color:#B9A9FF}
+  section{position:relative}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.08;color:var(--ink)}
+  h2{font-size:clamp(28px,4vw,44px);font-weight:800}
+  .lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted)}
+  .center{text-align:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;transition:.2s ease;white-space:nowrap}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 14px 30px -10px rgba(109,40,217,.6)}
+  .btn-grad:hover{transform:translateY(-2px);box-shadow:0 20px 38px -10px rgba(109,40,217,.7)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:#cfd3ea;transform:translateY(-1px)}
+  .btn-ghost.on-dark{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.18)}
+  .btn-ghost.on-dark:hover{background:rgba(255,255,255,.12)}
+  .btn-sm{padding:11px 20px;font-size:14px}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line-2)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo-img{height:34px;width:auto}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:14.5px;font-weight:600;color:#39406a;transition:.15s}
+  .nav-links a:hover{color:var(--violet)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .nav-cta .login{font-weight:700;font-size:14.5px;color:#39406a}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+
+  .promo{background:var(--grad);color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:9px 16px;letter-spacing:.01em}
+  .promo b{font-weight:800}
+
+  /* HERO */
+  .hero{padding:72px 0 40px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;top:-180px;right:-120px;width:560px;height:560px;background:radial-gradient(circle at center,rgba(124,58,237,.16),transparent 62%);filter:blur(10px);z-index:0}
+  .hero:after{content:"";position:absolute;top:80px;left:-160px;width:460px;height:460px;background:radial-gradient(circle at center,rgba(52,87,245,.14),transparent 62%);z-index:0}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative;z-index:2}
+  .hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800;margin:18px 0 18px}
+  .hero .lead{max-width:540px}
+  .hero-cta{display:flex;gap:14px;margin:30px 0 16px;flex-wrap:wrap}
+  .microtrust{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;font-weight:600}
+  .microtrust span{display:inline-flex;align-items:center;gap:7px}
+  .tick{color:#16b981}
+
+  /* HERO MOCKUP */
+  .mock{position:relative;z-index:2}
+  .mock-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:18px;transform:perspective(1400px) rotateY(-6deg) rotateX(2deg)}
+  .mock-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 14px}
+  .mock-top .dot{display:flex;gap:6px}
+  .mock-top .dot i{width:10px;height:10px;border-radius:50%;background:#e4e6f2;display:block}
+  .mock-chip{font-size:11px;font-weight:700;color:var(--violet);background:var(--grad-soft);padding:5px 10px;border-radius:999px}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .stat{background:var(--bg-soft);border:1px solid var(--line-2);border-radius:14px;padding:12px 13px}
+  .stat .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+  .stat .v{font-size:22px;font-weight:800;color:var(--ink);margin-top:3px}
+  .stat .v small{font-size:12px;color:#16b981;font-weight:700;margin-left:4px}
+  .cal{background:var(--bg-soft);border:1px solid var(--line-2);border-radius:14px;padding:12px}
+  .cal .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .cal .ch b{font-size:13px}
+  .cal .ch span{font-size:11px;color:var(--muted);font-weight:600}
+  .bar{height:22px;border-radius:7px;margin-bottom:7px;display:flex;align-items:center;padding:0 9px;font-size:10.5px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+  .b1{background:linear-gradient(90deg,#3457F5,#5b6ef5);width:86%}
+  .b2{background:linear-gradient(90deg,#7C3AED,#9a63f0);width:64%;margin-left:12%}
+  .b3{background:linear-gradient(90deg,#A21CF0,#c35cf5);width:48%;margin-left:5%}
+  .b4{background:linear-gradient(90deg,#16b981,#39d19e);width:70%;margin-left:22%}
+  .float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:11px 14px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:9px;z-index:3}
+  .float .ico{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff}
+  .float.f1{top:-18px;left:-26px}
+  .float.f2{bottom:-16px;right:-20px}
+  .float small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+
+  /* TRUST */
+  .trust{padding:40px 0 18px}
+  .trust p{text-align:center;color:var(--muted-2);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;color:#4a5178;background:#fff;display:flex;align-items:center;gap:8px}
+  .chip .pin{color:var(--violet)}
+
+  /* SECTION SHELL */
+  .sec{padding:84px 0}
+  .sec-head{max-width:680px;margin:0 auto 52px}
+  .sec-head.center{text-align:center}
+  .sec-head h2{margin:14px 0 14px}
+
+  /* FEATURE GRID */
+  .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.25s;position:relative;overflow:hidden}
+  .fcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#e0e2f2}
+  .fico{width:46px;height:46px;border-radius:13px;background:var(--grad-soft);display:grid;place-items:center;color:var(--violet);margin-bottom:16px}
+  .fcard h3{font-size:16.5px;font-weight:700;margin-bottom:7px}
+  .fcard p{font-size:13.8px;color:var(--muted);line-height:1.55}
+
+  /* SPOTLIGHT */
+  .spot{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .spot.rev .spot-copy{order:2}
+  .spot-copy h2{font-size:clamp(26px,3.2vw,36px);margin:14px 0 16px}
+  .spot-copy .lead{margin-bottom:22px}
+  .flist{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .flist li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .flist .ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;margin-top:1px}
+  .flist b{font-weight:700;color:var(--ink)}
+  .flist small{display:block;color:var(--muted);font-weight:500;font-size:13.5px}
+
+  .sec-dark{background:radial-gradient(1200px 500px at 80% -10%,rgba(124,58,237,.28),transparent 60%),var(--navy);color:#fff}
+  .sec-dark h2,.sec-dark h3{color:#fff}
+  .sec-dark .lead{color:#aab0da}
+  .sec-dark .flist small{color:#9aa0cf}
+  .sec-dark .flist b{color:#fff}
+  .sec-dark .sync{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px;backdrop-filter:blur(6px)}
+  .sync-top{display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;margin-bottom:8px;background:rgba(255,255,255,.03)}
+  .sync-top b{font-size:15px}
+  .sync-top .pill{font-size:11px;font-weight:700;background:#16b981;color:#04281c;padding:4px 10px;border-radius:999px}
+  .sync-mid{display:flex;align-items:center;gap:9px;color:#8ef0c8;font-size:12.5px;font-weight:700;padding:8px 2px;margin-left:6px}
+  .sync-mid .r{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff}
+  .ota{display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 15px;margin-top:9px;background:rgba(255,255,255,.03)}
+  .ota .name{font-weight:700;font-size:14px}
+  .ota .cl{font-size:12px;font-weight:700;color:#8ef0c8;display:flex;align-items:center;gap:6px}
+
+  .phone{width:270px;margin:0 auto;background:#0b1230;border:9px solid #11163a;border-radius:38px;box-shadow:var(--shadow-lg);overflow:hidden;position:relative}
+  .phone .notch{height:22px;background:#0b1230;display:flex;justify-content:center}
+  .phone .notch i{width:92px;height:16px;background:#060a22;border-radius:0 0 12px 12px}
+  .phone .screen{background:#fff}
+  .phone .ph-img{height:150px;background:var(--grad);position:relative;display:grid;place-items:end start;padding:12px}
+  .phone .ph-img .badge{background:rgba(255,255,255,.9);color:var(--ink);font-size:10px;font-weight:800;padding:4px 8px;border-radius:7px}
+  .phone .ph-body{padding:14px}
+  .phone .ph-body h4{font-size:15px;color:var(--ink)}
+  .phone .ph-body p{font-size:11px;color:var(--muted);margin:3px 0 12px}
+  .phone .ph-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line-2);padding-top:10px}
+  .phone .ph-row .pr{font-size:15px;font-weight:800;color:var(--ink)}
+  .phone .ph-row .pr small{font-size:10px;color:var(--muted);font-weight:600}
+  .phone .ph-cta{background:var(--grad);color:#fff;font-size:11.5px;font-weight:700;padding:8px 13px;border-radius:9px}
+
+  /* LEDGER MINI */
+  .ledger{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .ledger .lh{display:grid;grid-template-columns:1.4fr .8fr .7fr;gap:8px;padding:12px 18px;background:var(--bg-soft);font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .ledger .lr{display:grid;grid-template-columns:1.4fr .8fr .7fr;gap:8px;padding:13px 18px;border-top:1px solid var(--line-2);font-size:13.5px;align-items:center}
+  .ledger .lr b{font-weight:600}
+  .tag{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;display:inline-block}
+  .tag.in{background:#e6f8f0;color:#0c8f5f}
+  .tag.ex{background:#fdeceb;color:#d14343}
+  .amt-in{color:#0c8f5f;font-weight:800}
+  .amt-ex{color:#d14343;font-weight:800}
+
+  /* PH SECTION */
+  .ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .ph-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .ph-card .fico{margin-bottom:12px}
+  .ph-card h3{font-size:15.5px;margin-bottom:5px}
+  .ph-card p{font-size:13.5px;color:var(--muted)}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{text-align:center;padding:10px}
+  .step .n{width:54px;height:54px;border-radius:16px;background:var(--grad);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 14px 26px -12px rgba(109,40,217,.6)}
+  .step h3{font-size:18px;margin-bottom:8px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* TESTIMONIALS */
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .stars{color:#f5b301;font-size:15px;letter-spacing:2px;margin-bottom:12px}
+  .tcard p{font-size:14.5px;color:#3a3f63;line-height:1.6;margin-bottom:16px}
+  .tby{display:flex;align-items:center;gap:11px}
+  .tby .av{width:40px;height:40px;border-radius:50%;background:var(--grad-soft);color:var(--violet);display:grid;place-items:center;font-weight:800;font-size:15px}
+  .tby b{font-size:13.5px;display:block}
+  .tby small{color:var(--muted);font-size:12px}
+  .sample-tag{position:absolute;top:14px;right:14px;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);background:var(--bg-soft);border:1px solid var(--line-2);padding:3px 8px;border-radius:999px}
+
+  /* PRICING */
+  .toggle{display:inline-flex;align-items:center;gap:12px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:5px;margin:0 auto 10px}
+  .toggle button{border:0;background:none;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--muted)}
+  .toggle button.active{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .save-note{font-size:12.5px;color:#0c8f5f;font-weight:700}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch;margin-top:26px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px 26px;display:flex;flex-direction:column;position:relative}
+  .pcard.pop{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;box-shadow:var(--shadow)}
+  .pbadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:11.5px;font-weight:800;padding:6px 16px;border-radius:999px;letter-spacing:.03em}
+  .pcard h3{font-size:19px;margin-bottom:4px}
+  .pcard .ptag{font-size:13.5px;color:var(--muted);min-height:40px}
+  .price{display:flex;align-items:baseline;gap:4px;margin:16px 0 4px}
+  .price .cur{font-size:22px;font-weight:800}
+  .price .num{font-size:44px;font-weight:800;letter-spacing:-.03em}
+  .price .per{font-size:14px;color:var(--muted);font-weight:600}
+  .pcard .yearly-note{font-size:12.5px;color:var(--muted);min-height:18px;margin-bottom:18px}
+  .pcard .btn{width:100%;justify-content:center;margin-bottom:22px}
+  .plist{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .plist li{display:flex;gap:10px;font-size:14px;color:#3a3f63;align-items:flex-start}
+  .plist .ck{flex:none;width:20px;height:20px;border-radius:50%;background:var(--grad-soft);color:var(--violet);display:grid;place-items:center;margin-top:1px}
+  .addon{text-align:center;margin-top:24px;font-size:13.5px;color:var(--muted)}
+  .addon b{color:var(--ink)}
+
+  /* STORY */
+  .story{background:var(--bg-lilac);border-radius:var(--radius-lg);padding:clamp(32px,5vw,60px);display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+  .story .mark{width:70px;height:70px;border-radius:20px;background:var(--grad);display:grid;place-items:center;margin-bottom:20px;box-shadow:0 18px 34px -14px rgba(109,40,217,.6)}
+  .story h2{font-size:clamp(24px,3vw,34px);margin-bottom:18px}
+  .story p{font-size:15.5px;color:#3a3f63;margin-bottom:14px;line-height:1.7}
+  .story .sign{font-weight:800;color:var(--ink);margin-top:6px}
+  .story .sign small{display:block;color:var(--muted);font-weight:600}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:0 auto}
+  .q{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+  .q button{width:100%;text-align:left;background:none;border:0;padding:19px 22px;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .q .qa{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 22px}
+  .q .qa p{padding-bottom:19px;color:var(--muted);font-size:14.5px}
+  .q .plus{flex:none;width:24px;height:24px;transition:.3s;color:var(--violet)}
+  .q.open .plus{transform:rotate(45deg)}
+
+  /* CTA BAND */
+  .ctaband{background:radial-gradient(900px 400px at 50% 120%,rgba(162,28,240,.4),transparent 60%),var(--navy);border-radius:28px;text-align:center;padding:clamp(40px,6vw,72px) 28px;color:#fff;position:relative;overflow:hidden}
+  .ctaband h2{color:#fff;margin-bottom:14px;font-size:clamp(28px,4vw,42px)}
+  .ctaband p{color:#b9bde6;max-width:520px;margin:0 auto 28px;font-size:17px}
+
+  /* CONTACT */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .contact-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm)}
+  .field{margin-bottom:16px}
+  .field label{font-size:13px;font-weight:700;color:var(--ink);display:block;margin-bottom:7px}
+  .field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14.5px;font-family:inherit;color:var(--ink);transition:.15s}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+  .field textarea{min-height:110px;resize:vertical}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:#aab0d6;padding:64px 0 30px;margin-top:84px}
+  .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .fbrand .word{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .fbrand p{font-size:14px;margin:14px 0;max-width:280px;color:#8f95bf}
+  .fcol h4{color:#fff;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
+  .fcol a{display:block;font-size:14px;margin-bottom:11px;color:#9aa0c8;transition:.15s}
+  .fcol a:hover{color:#fff}
+  .fbot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;color:#777da3;flex-wrap:wrap;gap:12px}
+  .fmark{display:flex;align-items:center;gap:11px;margin-bottom:4px}
+  .fmark .hm{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center}
+
+  @media(max-width:960px){
+    .hero-grid,.spot,.contact,.story{grid-template-columns:1fr;gap:38px}
+    .spot.rev .spot-copy{order:0}
+    .fgrid{grid-template-columns:repeat(2,1fr)}
+    .ph-grid,.steps,.tgrid,.pgrid{grid-template-columns:1fr}
+    .fcols{grid-template-columns:1fr 1fr}
+    .mock-card{transform:none}
+    .story{text-align:left}
+  }
+  @media(max-width:720px){
+    .nav-links,.nav-cta .login{display:none}
+    .burger{display:flex}
+    .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:22px 24px;gap:18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+    .fgrid{grid-template-columns:1fr}
+    .fcols{grid-template-columns:1fr}
+    .hero{padding:48px 0 20px}
+    .float{display:none}
+  }
+  .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="promo">🎉 <b>Launch offer:</b> Channel Manager free for your first 2 months — Philippine properties only, ends Jan 31.</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" aria-label="INNDUVIA home"><img src="assets/innduvia-logo.png" alt="INNDUVIA — hotel management system" class="logo-img" /></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#channel">Channel Manager</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#why">Why INNDUVIA</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="app/" class="login">Log in</a>
+      <a href="app/" class="btn btn-grad btn-sm">Start free</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Hotel PMS · Channel Manager · Direct bookings</span>
+      <h1>Run your entire property from <span class="grad-text">one beautiful screen.</span></h1>
+      <p class="lead">INNDUVIA is the all-in-one hotel management system for Philippine hotels, resorts, and serviced apartments. Reservations, front desk, housekeeping, billing, and OTA sync — finally in one calm place.</p>
+      <div class="hero-cta">
+        <a href="app/" class="btn btn-grad">Start free <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#channel" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="microtrust">
+        <span><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free core system</span>
+        <span><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No credit card</span>
+        <span><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Set up in minutes</span>
+      </div>
+    </div>
+    <div class="mock">
+      <div class="float f1"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div>Room 104 checked in<small>Front desk · just now</small></div></div>
+      <div class="float f2"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div>₱3,620 today<small>Revenue · +12%</small></div></div>
+      <div class="mock-card">
+        <div class="mock-top">
+          <div class="dot"><i></i><i></i><i></i></div>
+          <div class="mock-chip">● Live · Sunrise Hotel</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="k">Arrivals</div><div class="v">5</div></div>
+          <div class="stat"><div class="k">Occupancy</div><div class="v">92<small>%</small></div></div>
+          <div class="stat"><div class="k">In-house</div><div class="v">34</div></div>
+        </div>
+        <div class="cal">
+          <div class="ch"><b>Booking calendar</b><span>December 2026</span></div>
+          <div class="bar b1">Deluxe Suite · Emma J.</div>
+          <div class="bar b2">Executive · Michael D.</div>
+          <div class="bar b3">Standard · Sarah W.</div>
+          <div class="bar b4">Garden Suite · direct</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="wrap">
+    <p>Built for hotels, resorts & stays across the Philippines</p>
+    <div class="chips">
+      <span class="chip"><span class="pin">📍</span>Cebu</span>
+      <span class="chip"><span class="pin">📍</span>Boracay</span>
+      <span class="chip"><span class="pin">📍</span>Palawan</span>
+      <span class="chip"><span class="pin">📍</span>Siargao</span>
+      <span class="chip"><span class="pin">📍</span>Baguio</span>
+      <span class="chip"><span class="pin">📍</span>Metro Manila</span>
+      <span class="chip"><span class="pin">📍</span>Davao</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">One platform</span>
+      <h2>Everything to run the front desk — and the back office.</h2>
+      <p class="lead">No more juggling spreadsheets, notebooks, and five browser tabs. INNDUVIA brings every part of your property together.</p>
+    </div>
+    <div class="fgrid">
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Reservations & Calendar</h3><p>A drag-and-drop room × date calendar. Create, move, and manage every booking at a glance.</p></div>
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg></div><h3>Front Desk & Check-in</h3><p>Arrivals, departures, walk-ins, room moves, and express check-in/out from one cockpit.</p></div>
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Housekeeping Board</h3><p>Tap to set Clean, Needs Cleaning, For Inspection, or Out of Order. Auto-flagged on check-out.</p></div>
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h12l4 4v16H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></div><h3>Billing, Folios & Payments</h3><p>Per-stay folios, deposits, split charges, partial payments, and official receipts.</p></div>
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>Rates & Availability</h3><p>Seasonal rates, per-date inventory, stop-sell and min-stay — your single source of truth.</p></div>
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Reports & Analytics</h3><p>Occupancy, ADR, RevPAR, revenue by source, and a clean night-audit — exportable anytime.</p></div>
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M22 10h-6a2 2 0 0 0 0 8h6"/></svg></div><h3>Supplies & Inventory</h3><p>Track consumables and reusables, set par levels per room type, and see every stock change.</p></div>
+      <div class="fcard reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>Wallets, Ledger & Payouts</h3><p>See where every peso lands — cash, bank, card — and track OTA payouts to the centavo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANNEL MANAGER (dark) -->
+<section class="sec sec-dark" id="channel">
+  <div class="wrap spot">
+    <div class="spot-copy reveal">
+      <span class="eyebrow on-dark">Channel Manager</span>
+      <h2>One calendar. Every booking site.</h2>
+      <p class="lead">When a guest books on one site, INNDUVIA closes that room everywhere else — automatically. Say goodbye to double bookings and midnight calendar edits.</p>
+      <ul class="flist">
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>No more double bookings</b><small>A booked night closes on every connected site in seconds.</small></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Agoda, Booking.com, Airbnb & Expedia</b><small>Every reservation lands in one calendar, tagged by source.</small></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Change prices once</b><small>Set your rate in INNDUVIA and it updates across every platform.</small></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="sync">
+        <div class="sync-top"><div><b>Deluxe Room</b><div style="font-size:12px;color:#9aa0cf">Dec 24–26 · Christmas</div></div><span class="pill">● Syncing</span></div>
+        <div class="ota"><div class="name">🅰️ Agoda — New booking</div><div class="cl" style="color:#fff;background:#111;padding:4px 10px;border-radius:999px">Booked</div></div>
+        <div class="sync-mid"><span class="r"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg></span> INNDUVIA syncs availability</div>
+        <div class="ota"><div class="name">Booking.com — Room closed</div><div class="cl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Closed</div></div>
+        <div class="ota"><div class="name">Airbnb — Room closed</div><div class="cl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Closed</div></div>
+        <div class="ota"><div class="name">Expedia — Room closed</div><div class="cl"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Closed</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING WEBSITE -->
+<section class="sec" id="website">
+  <div class="wrap spot rev">
+    <div class="spot-copy reveal">
+      <span class="eyebrow">Direct Booking Website</span>
+      <h2>Your own booking website. Zero commission.</h2>
+      <p class="lead">Give guests a beautiful page where they see your rooms, pick their dates, and book directly with you — no booking-site fees eating your margin.</p>
+      <ul class="flist">
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Keep the full price</b><small>No commission on bookings made through your own site.</small></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Straight into your calendar</b><small>Direct bookings appear instantly, alongside your OTA reservations.</small></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Pay with GCash, Maya or bank QR</b><small>Guests pay you directly, the way the Philippines actually pays.</small></div></li>
+      </ul>
+    </div>
+    <div class="reveal" style="display:flex;justify-content:center">
+      <div class="phone">
+        <div class="notch"><i></i></div>
+        <div class="screen">
+          <div class="ph-img"><span class="badge">1 / 3</span></div>
+          <div class="ph-body">
+            <h4>Sunrise Boutique Hotel</h4>
+            <p>Cebu City · Replies within an hour</p>
+            <div class="ph-row"><div class="pr">₱1,850 <small>/ night</small></div><span class="ph-cta">Check availability</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="sec" style="background:var(--bg-soft)">
+  <div class="wrap spot">
+    <div class="spot-copy reveal">
+      <span class="eyebrow">Money, handled</span>
+      <h2>Know where every peso goes.</h2>
+      <p class="lead">Record payments into wallets, track income and expenses in a simple ledger, and chase OTA payouts — without a separate accounting app.</p>
+      <ul class="flist">
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Wallets</b><small>Cash, bank transfer, card terminal — see each balance at a glance.</small></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Ledger</b><small>Every income, expense and transfer, categorized and filterable.</small></div></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>OTA payouts</b><small>Track what each booking site owes you, minus their fees.</small></div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="ledger">
+        <div class="lh"><span>Entry</span><span>Type</span><span>Amount</span></div>
+        <div class="lr"><b>Room revenue · Deluxe Suite</b><span class="tag in">Income</span><span class="amt-in">+₱5,200</span></div>
+        <div class="lr"><b>Breakfast add-on</b><span class="tag in">Income</span><span class="amt-in">+₱600</span></div>
+        <div class="lr"><b>Housekeeping wages</b><span class="tag ex">Expense</span><span class="amt-ex">−₱4,200</span></div>
+        <div class="lr"><b>Agoda payout · B. Moore</b><span class="tag in">Income</span><span class="amt-in">+₱4,590</span></div>
+        <div class="lr"><b>Linen replacement</b><span class="tag ex">Expense</span><span class="amt-ex">−₱2,200</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT FOR PH -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Local by design</span>
+      <h2>Made for the way the Philippines runs hospitality.</h2>
+      <p class="lead">Not a foreign tool with a peso sign added on — INNDUVIA is built around how Filipino properties actually operate.</p>
+    </div>
+    <div class="ph-grid">
+      <div class="ph-card reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Peso-first, GCash & Maya</h3><p>Accept GCash, Maya, bank QR, and card. Pricing, receipts and reports all in pesos.</p></div>
+      <div class="ph-card reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Messenger & walk-in bookings</h3><p>Capture bookings from Messenger, phone and walk-ins in the same calendar as your OTAs.</p></div>
+      <div class="ph-card reveal"><div class="fico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg></div><h3>Works on any device</h3><p>Front desk on a laptop, housekeeping on a phone, the owner checking in from the beach.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Up and running fast</span>
+      <h2>Live in three simple steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>Create your property</h3><p>Sign up with your email, name your hotel, and set your currency and check-in times.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>Add rooms & rates</h3><p>Add each room type with photos, capacity and price. It takes a few minutes, not days.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>Take your first booking</h3><p>Create a reservation and watch it appear on your dashboard and calendar instantly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Loved by operators</span>
+      <h2>What property owners will say.</h2>
+      <p class="lead">Placeholder reviews below — swap these for your real guests' and owners' words before launch.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tcard reveal"><span class="sample-tag">Sample</span><div class="stars">★★★★★</div><p>"Before INNDUVIA I ran everything in a notebook and three chat threads. Now every booking, payment and clean room is in one place. My staff just get it."</p><div class="tby"><div class="av">A</div><div><b>Owner name</b><small>Boutique hotel · Cebu</small></div></div></div>
+      <div class="tcard reveal"><span class="sample-tag">Sample</span><div class="stars">★★★★★</div><p>"The channel manager alone paid for itself the first week — we stopped double-booking our Agoda and Airbnb rooms completely."</p><div class="tby"><div class="av">M</div><div><b>Owner name</b><small>Beach resort · Palawan</small></div></div></div>
+      <div class="tcard reveal"><span class="sample-tag">Sample</span><div class="stars">★★★★★</div><p>"Setup was genuinely minutes. The team even helped connect our booking sites. It feels like software from a much bigger company."</p><div class="tby"><div class="av">R</div><div><b>Owner name</b><small>Serviced apartments · Manila</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec" id="pricing" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Plans & pricing</span>
+      <h2>Start free. Grow when you're ready.</h2>
+      <p class="lead">The core PMS is free, forever. Add OTA sync and a booking website when you need them. Prices in Philippine pesos.</p>
+      <div style="margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="toggle"><button id="mBtn" class="active" onclick="setCycle('m')">Monthly</button><button id="yBtn" onclick="setCycle('y')">Yearly</button></div>
+        <span class="save-note">Save 2 months with yearly billing</span>
+      </div>
+    </div>
+    <div class="pgrid">
+      <div class="pcard reveal">
+        <h3>Starter</h3>
+        <div class="ptag">The full PMS for a single property — free, forever.</div>
+        <div class="price"><span class="cur">₱</span><span class="num">0</span><span class="per">/ month</span></div>
+        <div class="yearly-note">No credit card required</div>
+        <a href="app/" class="btn btn-ghost">Start free</a>
+        <ul class="plist">
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Reservations, calendar & front desk</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Housekeeping, billing & folios</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Rates, availability & reports</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Unlimited rooms, 1 property</li>
+        </ul>
+      </div>
+      <div class="pcard pop reveal">
+        <span class="pbadge">Most popular</span>
+        <h3>Growth</h3>
+        <div class="ptag">For properties selling on OTAs that never want to double-book.</div>
+        <div class="price"><span class="cur">₱</span><span class="num" data-m="1,490" data-y="12,420">1,490</span><span class="per" id="perG">/ month</span></div>
+        <div class="yearly-note" id="noteG">Billed monthly · cancel anytime</div>
+        <a href="app/" class="btn btn-grad">Start Growth</a>
+        <ul class="plist">
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Everything in Starter</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Channel Manager (Agoda, Booking.com, Airbnb, Expedia)</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Two-way availability & rate sync</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>OTA payout tracking</li>
+        </ul>
+      </div>
+      <div class="pcard reveal">
+        <h3>Pro</h3>
+        <div class="ptag">For growing groups that want direct bookings and multiple properties.</div>
+        <div class="price"><span class="cur">₱</span><span class="num" data-m="2,490" data-y="20,750">2,490</span><span class="per" id="perP">/ month</span></div>
+        <div class="yearly-note" id="noteP">Billed monthly · cancel anytime</div>
+        <a href="app/" class="btn btn-ghost">Start Pro</a>
+        <ul class="plist">
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Everything in Growth</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Direct booking website + GCash/Maya</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Multiple properties & team roles</li>
+          <li><span class="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Advanced analytics & priority support</li>
+        </ul>
+      </div>
+    </div>
+    <p class="addon reveal">Need just the booking website? Add it to any plan for <b>₱690/month</b>. All prices exclusive of applicable taxes.</p>
+  </div>
+</section>
+
+<!-- WHY / STORY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="story reveal">
+      <div>
+        <div class="mark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><rect x="9.5" y="13" width="5" height="5"/></svg></div>
+        <h2>Why we built INNDUVIA</h2>
+      </div>
+      <div>
+        <p>Spend a week around small hotels and resorts in the Philippines and you see the same thing everywhere: brilliant hosts running world-class hospitality on notebooks, group chats, and a tangle of booking-site tabs. One missed update, and two guests show up for the same room.</p>
+        <p>We thought that was unfair. The tools that could fix it were either built for 300-room chains in another country, or cheap and clunky. Nothing felt like it was made <em>here</em>, for a 12-room beach resort that takes GCash and gets half its bookings on Messenger.</p>
+        <p>So we built INNDUVIA — one calm, beautiful system that handles the front desk and the back office, speaks pesos, and grows from your first room to your fifth property. Hospitality software that finally feels like it belongs to you.</p>
+        <div class="sign">INNDUVIA, by Indu Divine<small>Built for Philippine hospitality</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Got questions?</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <div class="q reveal"><button onclick="tq(this)">What is a hotel PMS, and do I need one?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>A PMS (property management system) is the software that runs your front desk — reservations, check-in/out, housekeeping, rooms, rates and billing. If you take bookings, you need one. INNDUVIA is a modern PMS built for Philippine hotels, resorts and serviced apartments, and the core is free.</p></div></div>
+      <div class="q reveal"><button onclick="tq(this)">Is INNDUVIA free?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>Yes — the core PMS is free forever for a single property, with no credit card required. You only pay when you add the Channel Manager (OTA sync) or the direct booking website.</p></div></div>
+      <div class="q reveal"><button onclick="tq(this)">Which booking sites does the Channel Manager connect to?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>Agoda, Booking.com, Airbnb and Expedia. A booking on any one of them closes that room on all the others automatically, so you never double-book.</p></div></div>
+      <div class="q reveal"><button onclick="tq(this)">Can guests pay with GCash or Maya?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>Yes. INNDUVIA is built for Philippine payments — record GCash, Maya, bank transfer, card and cash, and let direct-booking guests pay you with your own GCash or bank QR codes.</p></div></div>
+      <div class="q reveal"><button onclick="tq(this)">How many rooms can I manage?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>Unlimited rooms, even on the free plan. INNDUVIA suits anything from a 3-room guesthouse to a multi-property group — the Pro plan adds multiple properties and team roles.</p></div></div>
+      <div class="q reveal"><button onclick="tq(this)">How long does it take to set up?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>Minutes. Sign up with your email, add your property and rooms, and you can take your first booking right away. Connecting OTAs is done with our help.</p></div></div>
+      <div class="q reveal"><button onclick="tq(this)">Can I use it on my phone?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>Absolutely. INNDUVIA works on desktop, tablet and mobile — run the front desk on a laptop, update housekeeping on a phone, and check your dashboard from anywhere.</p></div></div>
+      <div class="q reveal"><button onclick="tq(this)">Is my data safe?<span class="plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="qa"><p>Yes. Each property's data is isolated, access is role-based, everything is encrypted in transit, and we keep automated backups. Your bookings and guest records are yours.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="sec">
+  <div class="wrap">
+    <div class="ctaband reveal">
+      <h2>Run your property the calm way.</h2>
+      <p>Join the Philippine hotels, resorts and stays modernizing with INNDUVIA. Start free today — your first booking could be minutes away.</p>
+      <a href="app/" class="btn btn-grad">Start free <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <span class="eyebrow">We're here to help</span>
+      <h2 style="margin:14px 0 16px">Let's get your property set up.</h2>
+      <p class="lead" style="margin-bottom:22px">Questions about pricing, features, or connecting your booking sites? Send us a message and the INNDUVIA team will reply quickly.</p>
+      <p style="font-weight:700;color:var(--ink)">📧 hello@innduvia.com</p>
+    </div>
+    <div class="contact-form reveal">
+      <div class="field"><label>Your name</label><input type="text" placeholder="Juan dela Cruz" /></div>
+      <div class="field"><label>Email</label><input type="email" placeholder="you@yourhotel.com" /></div>
+      <div class="field"><label>Message</label><textarea placeholder="Tell us about your property…"></textarea></div>
+      <button class="btn btn-grad" style="width:100%;justify-content:center">Send message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div class="fbrand">
+        <div class="fmark"><span class="hm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><rect x="9.5" y="13" width="5" height="5"/></svg></span><span class="word grad-text">INNDUVIA</span></div>
+        <p>The all-in-one hotel management system built for Philippine hospitality. PMS, channel manager and direct bookings — in one calm place.</p>
+      </div>
+      <div class="fcol"><h4>Product</h4><a href="#features">Features</a><a href="#channel">Channel Manager</a><a href="#website">Booking Website</a><a href="#pricing">Pricing</a></div>
+      <div class="fcol"><h4>Company</h4><a href="#why">Why INNDUVIA</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#">Blog</a></div>
+      <div class="fcol"><h4>Get started</h4><a href="app/">Start free</a><a href="app/">Log in</a><a href="#contact">Book a demo</a><a href="#">Help center</a></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 INNDUVIA by Indu Divine. Made for Philippine hospitality. 🇵🇭</span>
+      <span>Privacy · Terms · hello@innduvia.com</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"INNDUVIA",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Web, iOS, Android",
+  "description":"All-in-one hotel management system (PMS), channel manager and direct-booking platform for hotels, resorts and serviced apartments in the Philippines.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},
+  "areaServed":"PH",
+  "publisher":{"@type":"Organization","name":"INNDUVIA by Indu Divine"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What is a hotel PMS, and do I need one?","acceptedAnswer":{"@type":"Answer","text":"A PMS runs your front desk — reservations, check-in/out, housekeeping, rooms, rates and billing. INNDUVIA is a modern PMS built for Philippine hotels, resorts and serviced apartments, and the core is free."}},
+    {"@type":"Question","name":"Is INNDUVIA free?","acceptedAnswer":{"@type":"Answer","text":"Yes — the core PMS is free forever for a single property, with no credit card required. You only pay when you add the Channel Manager or direct booking website."}},
+    {"@type":"Question","name":"Which booking sites does the Channel Manager connect to?","acceptedAnswer":{"@type":"Answer","text":"Agoda, Booking.com, Airbnb and Expedia, with automatic two-way availability sync to prevent double bookings."}},
+    {"@type":"Question","name":"Can guests pay with GCash or Maya?","acceptedAnswer":{"@type":"Answer","text":"Yes. INNDUVIA supports GCash, Maya, bank transfer, card and cash, including GCash and bank QR for direct bookings."}}
+  ]
+}
+</script>
+<script>
+  // mobile nav
+  document.getElementById('burger').addEventListener('click',function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+  // FAQ
+  function tq(btn){
+    var q=btn.parentElement, qa=btn.nextElementSibling;
+    var open=q.classList.contains('open');
+    document.querySelectorAll('.q').forEach(x=>{x.classList.remove('open');x.querySelector('.qa').style.maxHeight=null;});
+    if(!open){q.classList.add('open');qa.style.maxHeight=qa.scrollHeight+'px';}
+  }
+
+  // pricing toggle
+  function setCycle(c){
+    var m=c==='m';
+    document.getElementById('mBtn').classList.toggle('active',m);
+    document.getElementById('yBtn').classList.toggle('active',!m);
+    document.querySelectorAll('.num[data-m]').forEach(function(el){
+      el.textContent = m ? el.getAttribute('data-m') : el.getAttribute('data-y');
+    });
+    document.getElementById('perG').textContent = m ? '/ month' : '/ year';
+    document.getElementById('perP').textContent = m ? '/ month' : '/ year';
+    document.getElementById('noteG').textContent = m ? 'Billed monthly · cancel anytime' : 'Billed yearly · 2 months free';
+    document.getElementById('noteP').textContent = m ? 'Billed monthly · cancel anytime' : 'Billed yearly · 2 months free';
+  }
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
