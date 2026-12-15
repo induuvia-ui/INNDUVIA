@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1) Owner's private full PMS state — only that owner can read/write
+    match /owners/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // 2) Public hotel info guests need (name, menu, wifi, checkout, google link)
+    //    Anyone can READ it (guests are not logged in); only the owner can write it.
+    match /public/{hotelId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == hotelId;
+    }
+
+    // 3) Guest-created items. Guests (no login) can only CREATE.
+    //    Only the hotel owner can read, update (status/reply) or delete.
+    match /orders/{hotelId}/items/{docId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && request.auth.uid == hotelId;
+    }
+    match /requests/{hotelId}/items/{docId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && request.auth.uid == hotelId;
+    }
+    match /reviews/{hotelId}/items/{docId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && request.auth.uid == hotelId;
+    }
+    match /checkins/{hotelId}/items/{docId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && request.auth.uid == hotelId;
+    }
+  }
+}
